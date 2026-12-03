@@ -1,0 +1,29 @@
+kind = "video"
+videoAspectRatio = "16:9"
+previewPath = "/retain-film/"
+title = "Retain — Project Overview"
+description = "An animated overview of the banking engagement and retention analytics project, highlighting dataset findings, dashboard capabilities, and evidence-based recommendations."
+version = "1.0.0"
+id = "artifacts/retain-project-film"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/retain-film/" ]
+localPort = 21783
+
+[services.development]
+run = "pnpm --filter @workspace/retain-project-film run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/retain-project-film", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/retain-project-film/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21783"
+BASE_PATH = "/retain-film/"

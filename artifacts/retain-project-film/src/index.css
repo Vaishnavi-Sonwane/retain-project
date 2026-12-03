@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import 'tailwindcss';
+
+:root {
+  --navy: hsl(212 42% 12%);
+  --navy-2: hsl(212 32% 18%);
+  --ivory: hsl(42 28% 95%);
+  --card: hsl(44 40% 98%);
+  --ink: hsl(212 38% 13%);
+  --muted: hsl(212 14% 40%);
+  --line: hsl(38 18% 84%);
+  --teal: hsl(176 58% 26%);
+  --teal-soft: hsl(176 30% 89%);
+  --brass: hsl(36 70% 44%);
+  --brass-hi: hsl(38 68% 54%);
+  --risk: hsl(352 62% 44%);
+  --sand: hsl(40 25% 86%);
+  --color-bg-light: var(--ivory);
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Instrument Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+html, body, #root { margin: 0; height: 100%; background: var(--navy); }
+body { font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+.serif { font-family: var(--font-display); font-weight: 400; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.eyebrow { font-family: var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase; }
+.grain::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.05; z-index: 40;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.dash { background-image: repeating-linear-gradient(90deg, currentColor 0 8px, transparent 8px 14px); height: 2px; }

@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Retain — Banking Intelligence"
+description = "Customer engagement and product utilization analytics based on the European Bank dataset, with interactive retention analysis, high-value risk detection, and research findings."
+version = "1.0.0"
+id = "artifacts/retention-intelligence"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18252
+
+[services.development]
+run = "pnpm --filter @workspace/retention-intelligence run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/retention-intelligence", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/retention-intelligence/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18252"
+BASE_PATH = "/"

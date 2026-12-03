@@ -1,0 +1,84 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+paths:
+  /bank/customers:
+    get:
+      operationId: getBankCustomers
+      summary: Validated European Bank customer snapshot
+      responses:
+        "200":
+          description: Customer records and ingestion validation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BankDataset"
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+components:
+  schemas:
+    BankCustomer:
+      type: object
+      required: [Year, CustomerId, Surname, CreditScore, Geography, Gender, Age, Tenure, Balance, NumOfProducts, HasCrCard, IsActiveMember, EstimatedSalary, Exited]
+      properties:
+        Year: { type: integer }
+        CustomerId: { type: integer }
+        Surname: { type: string }
+        CreditScore: { type: integer }
+        Geography: { type: string }
+        Gender: { type: string }
+        Age: { type: integer }
+        Tenure: { type: integer }
+        Balance: { type: number }
+        NumOfProducts: { type: integer }
+        HasCrCard: { type: integer }
+        IsActiveMember: { type: integer }
+        EstimatedSalary: { type: number }
+        Exited: { type: integer }
+    BankDataset:
+      type: object
+      required: [customers, source, validation]
+      properties:
+        customers:
+          type: array
+          items: { $ref: "#/components/schemas/BankCustomer" }
+        source: { type: string }
+        validation:
+          type: object
+          required: [totalRows, validRows, rejectedRows, duplicateIds, missingValues, binaryConsistent, notes]
+          properties:
+            totalRows: { type: integer }
+            validRows: { type: integer }
+            rejectedRows: { type: integer }
+            duplicateIds: { type: integer }
+            missingValues: { type: integer }
+            binaryConsistent: { type: boolean }
+            notes: { type: array, items: { type: string } }
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
